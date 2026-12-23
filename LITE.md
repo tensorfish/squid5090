@@ -47,7 +47,7 @@ That one division tells you the **speed of light** for your GPU. If your engine 
 
 ### Step 2: Stop Making the Manager Call the Factory 600 Times Per Word (CUDA Graphs)
 
-Normally, generating one token requires the CPU to shout ~600 separate tiny instructions to the GPU (*"normalize! multiply! activate! attend!"*). Even if each phone call takes only a few microseconds, 600 calls per token adds up fast — especially when Python is in the middle.
+Normally, generating one token requires the CPU to shout ~600 separate tiny instructions to the GPU (*"normalize! multiply! activate! attend!"*). Even if each phone call takes only a few microseconds, 600 calls per token add up fast — especially when Python is in the middle.
 
 - **What we did:** First, we threw away Python completely and wrote the engine in a single compiled Zig binary. Second, we recorded the entire step choreography **once** into a **CUDA Graph**, and then used **Blackwell Thread Block Clusters (`DSMEM` + `mbarrier`)** to collapse 4-launch controllers, 2-launch routers, and 4-launch decode attention (sconv + clip + KV store + attention + reduction + gate) down to **1 launch each**! Now, for every token, the CPU makes **one** call: *"replay the recording."*
 - **Bonus trick (Blackwell PDL):** On the RTX 5090, we let Step $N+1$ start walking weights down the hallway *while Step $N$ is still finishing its last few calculations* — overlapping the gaps between rooms, and even letting the 16-CTA cluster blocks trade partial sums directly across on-chip Shared Memory without touching VRAM!
