@@ -9,7 +9,7 @@
 ## Completed Optimization Levers
 
 1. **v0 — Exact Native C++/CUDA Engine (`exact` mode, eager + CUDA Graph)**
-   - Implemented full Inkling-2-Mini architecture in zero-dependency C++/CUDA: 48 logical visits (prelude 0..5, 3× looped core 6..17, coda 18..23), depth-attention residuals (`attn_res`), cross-pass controllers, static + dynamic short convolutions (`sconv`), L2 Q/K/R clipping, global log-position scaling, relative-bias GQA attention with learnable sinks, top-8 MoE (native NVFP4 L0–19 & MXFP8 L20–23), softcapped SwiGLU, final softcap30, and GPU argmax.
+   - Implemented the full Inkling-2-Mini architecture in zero-dependency C++/CUDA: 48 logical visits (prelude 0..5, 3× looped core 6..17, coda 18..23), depth-attention residuals (`attn_res`), cross-pass controllers, static + dynamic short convolutions (`sconv`), L2 Q/K/R clipping, global log-position scaling, relative-bias GQA attention with learnable sinks, top-8 MoE (native NVFP4 L0–19 & MXFP8 L20–23), softcapped SwiGLU, final softcap30, and GPU argmax.
    - Eager baseline (`exact mtp=0`): **76.63 tok/s** → CUDA Graph (`exact mtp=0`): **95.83 tok/s** → `nvfp4 mtp=0`: **114.34 tok/s**.
 
 2. **Lever 1–3 — Blackwell `sm_120a` Hardware NVFP4 PTX + All-Linear NVFP4 + Fused Projections**
